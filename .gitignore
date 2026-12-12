@@ -1,0 +1,13 @@
+build/
+build-*/
+out/
+CMakeLists.txt.user*
+*.user
+.vscode/
+.idea/
+*.o
+*.obj
+*.exe
+.qtcreator/
+Thumbs.db
+.DS_Store

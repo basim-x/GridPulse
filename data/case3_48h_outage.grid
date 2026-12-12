@@ -1,0 +1,42 @@
+# Case 3: storm. Both main generators and the HV1-HV2 tie are lost for 45 h. Only diesel + battery remain.
+NAME,Case 3 - 48 h major outage
+SIM,60,2880,1
+# GEN,id,name,x,y,capacityMW,fuelMWh[,main|backup]     (fuel 0 = unlimited)
+GEN,0,Gen1,40,60,100,2400
+GEN,1,Gen2,40,300,50,1200
+GEN,12,DieselHosp,700,10,5,480,backup
+GEN,13,DieselUni,700,190,2,96,backup
+# SUB,id,name,x,y
+SUB,2,HV1,200,60
+SUB,3,HV2,200,300
+SUB,4,LV1,380,100
+SUB,5,LV2,380,260
+# LOAD,id,name,x,y,tier,category,essentialMW,deferrableMW
+LOAD,6,Hospital,560,40,1,Hospital,8,2
+LOAD,7,Industry,560,130,3,Industry,10,5
+LOAD,8,University,560,220,2,University,5,3
+LOAD,9,Residential,560,300,4,Residential,8,4
+LOAD,10,WaterPlant,560,380,2,Water,4,1
+# BAT,id,name,x,y,powerMW,energyMWh,initialSocMWh,efficiency
+BAT,11,Battery1,380,-30,50,200,200,0.8
+# LINE,id,from,to,capacityMW,emergencyMW,kind
+LINE,0,0,2,100,110,Transmission
+LINE,1,1,3,50,55,Transmission
+LINE,2,2,3,50,55,Tie
+LINE,3,2,4,40,44,Transformer
+LINE,4,3,5,40,44,Transformer
+LINE,5,3,4,30,33,Feeder
+LINE,6,4,6,15,17,Feeder
+LINE,7,4,7,22,24,Feeder
+LINE,8,5,8,12,14,Feeder
+LINE,9,5,9,18,20,Feeder
+LINE,10,5,10,8,9,Feeder
+LINE,11,4,11,50,55,Feeder
+LINE,12,6,12,5,6,Feeder
+LINE,13,8,13,2,3,Feeder
+EVENT,0,GenFail,0,0
+EVENT,0,GenFail,1,0
+EVENT,0,LineFail,2,0
+EVENT,2700,GenRepair,0,0
+EVENT,2700,GenRepair,1,0
+EVENT,2700,LineRepair,2,0
